@@ -6,7 +6,9 @@ import type { FeatureCollection, Geometry, LineString } from 'geojson';
 import worldData from 'world-atlas/countries-110m.json';
 import { Compass, MapPin, Plane } from 'lucide-react';
 import { TRAVEL_STOPS, type TravelStop } from '../data/portfolioData';
+import type { DetailPageId } from './DetailPageView';
 import { Reveal } from './Reveal';
+import { SeeDetailsButton } from './SeeDetailsButton';
 
 type MapScope = 'asia' | 'world';
 
@@ -20,7 +22,11 @@ const ISO_HIGHLIGHTS: Record<string, TravelStop['role']> = {
 const MAP_WIDTH = 920;
 const MAP_HEIGHT = 500;
 
-export const TravelMap: React.FC = () => {
+interface TravelMapProps {
+  onOpenDetail?: (id: DetailPageId) => void;
+}
+
+export const TravelMap: React.FC<TravelMapProps> = ({ onOpenDetail }) => {
   const [scope, setScope] = useState<MapScope>('asia');
   const [activeId, setActiveId] = useState<string>('japan-2026');
 
@@ -82,6 +88,13 @@ export const TravelMap: React.FC = () => {
                 From home in Bangladesh to India (2018) and Japan (2026) · Click a pin or
                 card to inspect
               </p>
+              {onOpenDetail && (
+                <SeeDetailsButton
+                  label="See Travel Journal Details"
+                  onClick={() => onOpenDetail('travel')}
+                  className="mt-4"
+                />
+              )}
             </div>
 
             <div
@@ -185,7 +198,7 @@ export const TravelMap: React.FC = () => {
 
                     return (
                       <path
-                        key={idStr || idx}
+                        key={`${idStr || 'geo'}-${idx}`}
                         d={d}
                         fill={fill}
                         stroke={stroke}

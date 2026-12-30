@@ -116,6 +116,74 @@
   }
 }
 
+@keyframes ambientDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-28px, 24px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes ambientDriftReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.38;
+  }
+  100% {
+    transform: translate3d(24px, -108vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes rectStripRun {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
 .animate-fade-up {
   animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -140,6 +208,51 @@
   animation: auraBreath 6s ease-in-out infinite;
 }
 
+.animate-ambient-drift {
+  animation: ambientDrift 14s ease-in-out infinite;
+}
+
+.animate-ambient-drift-reverse {
+  animation: ambientDriftReverse 18s ease-in-out infinite;
+}
+
+.animate-ember-rise {
+  animation: emberRise 16s linear infinite;
+}
+
+.animate-slow-spin {
+  animation: slowSpin 26s linear infinite;
+}
+
+.animate-slow-spin-reverse {
+  animation: slowSpinReverse 36s linear infinite;
+}
+
+.animate-rect-strip {
+  animation: rectStripRun 4.8s linear infinite;
+}
+
+.card-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(251, 146, 60, 0.09) 48%,
+    rgba(249, 115, 22, 0.16) 52%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card-sheen:hover::before {
+  transform: translateX(120%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -150,10 +263,24 @@
   .animate-marquee,
   .animate-dialog-in,
   .animate-border-orbit,
-  .animate-aura-breath {
+  .animate-aura-breath,
+  .animate-ambient-drift,
+  .animate-ambient-drift-reverse,
+  .animate-ember-rise,
+  .animate-slow-spin,
+  .animate-slow-spin-reverse,
+  .animate-rect-strip {
     animation: none !important;
     transform: none !important;
     opacity: 1 !important;
     filter: none !important;
+  }
+
+  .animate-ember-rise {
+    display: none;
+  }
+
+  .card-sheen::before {
+    display: none;
   }
 }

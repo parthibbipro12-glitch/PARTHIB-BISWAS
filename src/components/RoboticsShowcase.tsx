@@ -5,17 +5,21 @@ import {
   ROBOTICS_HIGHLIGHTS,
   WRG_CERTIFICATES,
 } from '../data/portfolioData';
+import type { DetailPageId } from './DetailPageView';
 import type { LightboxItem } from './LightboxModal';
 import { Reveal } from './Reveal';
+import { SeeDetailsButton } from './SeeDetailsButton';
 
 interface RoboticsShowcaseProps {
   onOpenMedal: () => void;
   onSelectCertificates: (items: LightboxItem[], index: number) => void;
+  onOpenDetail?: (id: DetailPageId) => void;
 }
 
 export const RoboticsShowcase: React.FC<RoboticsShowcaseProps> = ({
   onOpenMedal,
   onSelectCertificates,
+  onOpenDetail,
 }) => {
   const [imgError, setImgError] = useState(false);
   const [brokenCerts, setBrokenCerts] = useState<Record<string, boolean>>({});
@@ -24,57 +28,85 @@ export const RoboticsShowcase: React.FC<RoboticsShowcaseProps> = ({
     <section id="wrg" className="border-b border-[#1c202c] py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <p className="text-xs font-semibold tracking-[0.18em] text-[#fb923c] uppercase">
-            Robotics Portfolio
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-extrabold text-[#f4f1ec] sm:text-4xl lg:text-[2.75rem]">
-            World Robot Games{' '}
-            <span className="bg-gradient-to-r from-[#fb923c] to-[#d9823c] bg-clip-text text-transparent">
-              2026
-            </span>
-          </h2>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.18em] text-[#fb923c] uppercase">
+                Robotics Portfolio
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-extrabold text-[#f4f1ec] sm:text-4xl lg:text-[2.75rem]">
+                World Robot Games{' '}
+                <span className="bg-gradient-to-r from-[#fb923c] to-[#d9823c] bg-clip-text text-transparent">
+                  2026
+                </span>
+              </h2>
+            </div>
+            {onOpenDetail && (
+              <SeeDetailsButton
+                label="See WRG Case Study"
+                onClick={() => onOpenDetail('robotics')}
+              />
+            )}
+          </div>
         </Reveal>
 
         {/* Featured Cropped Bronze Medal Showcase */}
         <Reveal delayMs={80}>
           <div className="mt-10 grid items-center gap-10 overflow-hidden rounded-3xl border border-[#3d2b1e] bg-gradient-to-br from-[#17120e] via-[#101218] to-[#0d0f15] p-7 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
-            {/* Circular Cropped Medal with Layered Theme Border */}
-            <div className="flex flex-col items-center justify-center lg:col-span-5">
-              <button
-                type="button"
-                onClick={onOpenMedal}
-                aria-label="Inspect World Robot Games 2026 Bronze Medal"
-                className="group relative cursor-zoom-in rounded-full focus:ring-2 focus:ring-[#f97316] focus:ring-offset-4 focus:ring-offset-[#101218] focus:outline-none"
-              >
+            {/* Circular Cropped Medal with Unclipped Responsive Orbital Rings */}
+            <div className="flex flex-col items-center justify-center py-6 px-4 sm:py-8 lg:col-span-5 lg:py-4">
+              <div className="relative flex items-center justify-center p-7 sm:p-9 lg:p-10">
+                {/* Inner rotating dashed orbital ring with glowing node */}
+                <span
+                  aria-hidden="true"
+                  className="animate-slow-spin pointer-events-none absolute inset-2.5 rounded-full border border-dashed border-[#fb923c]/45 sm:inset-3"
+                >
+                  <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#fb923c] shadow-[0_0_12px_rgba(249,115,22,0.95)]" />
+                </span>
+
+                {/* Outer counter-rotating precision arc ring */}
+                <span
+                  aria-hidden="true"
+                  className="animate-slow-spin-reverse pointer-events-none absolute inset-0 rounded-full border border-[#d9823c]/20 border-t-[#fb923c]/80 border-r-[#f97316]/35"
+                >
+                  <span className="absolute right-3 bottom-3 h-1.5 w-1.5 rounded-full bg-[#fdba74] shadow-[0_0_8px_rgba(253,186,116,0.9)] sm:right-5 sm:bottom-5" />
+                </span>
+
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -inset-4 rounded-full bg-[#f97316]/18 blur-2xl transition-opacity duration-300 group-hover:bg-[#f97316]/28"
+                  className="animate-aura-breath pointer-events-none absolute inset-4 rounded-full bg-[#f97316]/24 blur-2xl"
                 />
 
-                <div className="relative rounded-full bg-gradient-to-br from-[#fdba74] via-[#d9823c] to-[#5a3216] p-[3px] shadow-[0_24px_65px_-16px_rgba(249,115,22,0.42)] transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.02]">
-                  <div className="rounded-full border border-[#d9823c]/35 bg-[#0b0c10] p-2.5 sm:p-3">
-                    <div className="relative aspect-square w-[250px] overflow-hidden rounded-full border border-[#fb923c]/35 bg-[#0b0c10] sm:w-[290px]">
-                      {!imgError ? (
-                        <img
-                          src={ASSETS.bronzeMedal}
-                          alt="Cropped World Robot Games 2026 Japan Bronze Medal disc won by Parthib Biswas"
-                          referrerPolicy="no-referrer"
-                          onError={() => setImgError(true)}
-                          className="h-full w-full scale-[1.035] object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.07]"
-                        />
-                      ) : (
-                        <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                          <Award className="h-12 w-12 text-[#d9823c]" />
-                          <p className="mt-3 font-display text-lg font-bold text-[#f4f1ec]">
-                            Bronze Medal
-                          </p>
-                          <p className="text-xs text-[#a6abb9]">WRG Japan 2026</p>
-                        </div>
-                      )}
+                <button
+                  type="button"
+                  onClick={onOpenMedal}
+                  aria-label="Inspect World Robot Games 2026 Bronze Medal"
+                  className="group relative cursor-zoom-in rounded-full focus:ring-2 focus:ring-[#f97316] focus:ring-offset-4 focus:ring-offset-[#101218] focus:outline-none"
+                >
+                  <div className="relative rounded-full bg-gradient-to-br from-[#fdba74] via-[#d9823c] to-[#5a3216] p-[3px] shadow-[0_24px_65px_-16px_rgba(249,115,22,0.48)] transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.02]">
+                    <div className="rounded-full border border-[#d9823c]/35 bg-[#0b0c10] p-2 sm:p-2.5 lg:p-3">
+                      <div className="relative aspect-square w-[184px] overflow-hidden rounded-full border border-[#fb923c]/35 bg-[#0b0c10] sm:w-[238px] lg:w-[272px]">
+                        {!imgError ? (
+                          <img
+                            src={ASSETS.bronzeMedal}
+                            alt="Cropped World Robot Games 2026 Japan Bronze Medal disc won by Parthib Biswas"
+                            referrerPolicy="no-referrer"
+                            onError={() => setImgError(true)}
+                            className="h-full w-full scale-[1.035] object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.07]"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
+                            <Award className="h-12 w-12 text-[#d9823c]" />
+                            <p className="mt-3 font-display text-lg font-bold text-[#f4f1ec]">
+                              Bronze Medal
+                            </p>
+                            <p className="text-xs text-[#a6abb9]">WRG Japan 2026</p>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </button>
+                </button>
+              </div>
 
               <button
                 type="button"

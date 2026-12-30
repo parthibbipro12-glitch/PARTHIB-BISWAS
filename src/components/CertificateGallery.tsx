@@ -6,14 +6,18 @@ import {
   type CertificateCategory,
   type CertificateItem,
 } from '../data/portfolioData';
+import type { DetailPageId } from './DetailPageView';
 import { Reveal } from './Reveal';
+import { SeeDetailsButton } from './SeeDetailsButton';
 
 interface CertificateGalleryProps {
   onSelectCertificates: (items: CertificateItem[], index: number) => void;
+  onOpenDetail?: (id: DetailPageId) => void;
 }
 
 export const CertificateGallery: React.FC<CertificateGalleryProps> = ({
   onSelectCertificates,
+  onOpenDetail,
 }) => {
   const [category, setCategory] = useState<CertificateCategory>('all');
   const [broken, setBroken] = useState<Record<string, boolean>>({});
@@ -49,9 +53,16 @@ export const CertificateGallery: React.FC<CertificateGalleryProps> = ({
                 <span className="tabular-nums font-semibold text-[#f4f1ec]">
                   {filtered.length}
                 </span>{' '}
-                {category === 'all' ? 'unique certificates (2013–2025)' : 'matching certificates'} ·
+                {category === 'all' ? 'verified certificates (2013–2026)' : 'matching certificates'} ·
                 WRG 2026 certificates are shown right under the medal above
               </p>
+              {onOpenDetail && (
+                <SeeDetailsButton
+                  label="Open Full Certificate Vault"
+                  onClick={() => onOpenDetail('certificates')}
+                  className="mt-4"
+                />
+              )}
             </div>
 
             <div
@@ -74,7 +85,7 @@ export const CertificateGallery: React.FC<CertificateGalleryProps> = ({
                     onClick={() => setCategory(tab.id)}
                     className={`shrink-0 cursor-pointer rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors duration-150 ${
                       active
-                        ? 'bg-[#f97316] text-[#140b05]'
+                        ? 'bg-[#f97316] text-[#140b05] shadow-[0_6px_18px_-8px_rgba(249,115,22,0.6)]'
                         : 'border border-[#2f2620] bg-[#121114] text-[#b4b9c7] hover:border-[#f97316]/60 hover:text-[#f4f1ec]'
                     }`}
                   >
@@ -86,7 +97,7 @@ export const CertificateGallery: React.FC<CertificateGalleryProps> = ({
           </div>
         </Reveal>
 
-        {/* Chronological Grid of Unique Scanned Certificates */}
+        {/* Chronological Grid of Unique Certificates */}
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((cert, i) => (
             <Reveal key={cert.id} delayMs={Math.min((i % 3) * 60, 140)}>
@@ -94,7 +105,7 @@ export const CertificateGallery: React.FC<CertificateGalleryProps> = ({
                 type="button"
                 onClick={() => openItem(cert)}
                 aria-label={`Enlarge ${cert.title} certificate`}
-                className="group flex h-full w-full cursor-zoom-in flex-col rounded-2xl border border-[#3f2c1f]/80 bg-gradient-to-b from-[#17120e] via-[#11131a] to-[#0d0f15] p-2.5 text-left shadow-[0_12px_34px_-22px_rgba(249,115,22,0.22)] transition-all duration-250 hover:-translate-y-1 hover:border-[#f97316]/80 focus:ring-2 focus:ring-[#f97316] focus:outline-none"
+                className="group card-sheen relative flex h-full w-full cursor-zoom-in flex-col overflow-hidden rounded-2xl border border-[#3f2c1f]/80 bg-gradient-to-b from-[#17120e] via-[#11131a] to-[#0d0f15] p-2.5 text-left shadow-[0_12px_34px_-22px_rgba(249,115,22,0.22)] transition-all duration-250 hover:-translate-y-1 hover:border-[#f97316]/85 focus:ring-2 focus:ring-[#f97316] focus:outline-none"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#d9823c]/25 bg-[#0b0c10] p-1.5 transition-colors duration-250 group-hover:border-[#fb923c]/60">
                   {!broken[cert.id] ? (
@@ -107,7 +118,9 @@ export const CertificateGallery: React.FC<CertificateGalleryProps> = ({
                         setBroken((prev) => ({ ...prev, [cert.id]: true }))
                       }
                       className={`h-full w-full rounded-[6px] transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
-                        cert.orientation === 'portrait' ? 'object-contain' : 'object-cover'
+                        cert.orientation === 'portrait' || cert.fit === 'contain'
+                          ? 'bg-[#0f1014] object-contain'
+                          : 'object-cover'
                       }`}
                     />
                   ) : (

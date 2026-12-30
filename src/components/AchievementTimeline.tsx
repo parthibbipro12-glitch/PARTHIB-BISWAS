@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
 import { TIMELINE, type TimelineCategory } from '../data/portfolioData';
+import type { DetailPageId } from './DetailPageView';
 import { Reveal } from './Reveal';
+import { SeeDetailsButton } from './SeeDetailsButton';
+
+interface AchievementTimelineProps {
+  onOpenDetail?: (id: DetailPageId) => void;
+}
 
 const TIMELINE_FILTERS: { id: TimelineCategory; label: string }[] = [
   { id: 'all', label: 'All Years' },
@@ -9,7 +15,9 @@ const TIMELINE_FILTERS: { id: TimelineCategory; label: string }[] = [
   { id: 'academic', label: 'Academic & Games' },
 ];
 
-export const AchievementTimeline: React.FC = () => {
+export const AchievementTimeline: React.FC<AchievementTimelineProps> = ({
+  onOpenDetail,
+}) => {
   const [category, setCategory] = useState<TimelineCategory>('all');
 
   const filteredTimeline = TIMELINE.map((yearBlock) => ({
@@ -40,6 +48,13 @@ export const AchievementTimeline: React.FC = () => {
                   Journey
                 </span>
               </h2>
+              {onOpenDetail && (
+                <SeeDetailsButton
+                  label="See Searchable Journey Details"
+                  onClick={() => onOpenDetail('journey')}
+                  className="mt-4"
+                />
+              )}
             </div>
 
             <div

@@ -1,15 +1,19 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Heart, Mail, Phone, ZoomIn } from 'lucide-react';
 import { CONTACT_INFO, FAMILY, SOCIAL_LINKS } from '../data/portfolioData';
+import type { DetailPageId } from './DetailPageView';
 import type { LightboxItem } from './LightboxModal';
 import { Reveal } from './Reveal';
+import { SeeDetailsButton } from './SeeDetailsButton';
 
 interface FamilyContactFooterProps {
   onSelectPhotos: (items: LightboxItem[], index: number) => void;
+  onOpenDetail?: (id: DetailPageId) => void;
 }
 
 export const FamilyContactFooter: React.FC<FamilyContactFooterProps> = ({
   onSelectPhotos,
+  onOpenDetail,
 }) => {
   const [copied, setCopied] = useState(false);
   const [broken, setBroken] = useState<Record<string, boolean>>({});
@@ -54,10 +58,18 @@ export const FamilyContactFooter: React.FC<FamilyContactFooterProps> = ({
                   </span>
                 </h2>
               </div>
-              <p className="inline-flex items-center gap-1.5 text-sm text-[#a6abb9]">
-                <Heart className="h-4 w-4 text-[#fb923c]" />
-                The foundation behind every milestone
-              </p>
+              <div className="flex flex-col items-start gap-3 sm:items-end">
+                <p className="inline-flex items-center gap-1.5 text-sm text-[#a6abb9]">
+                  <Heart className="h-4 w-4 text-[#fb923c]" />
+                  The foundation behind every milestone
+                </p>
+                {onOpenDetail && (
+                  <SeeDetailsButton
+                    label="See Family Details"
+                    onClick={() => onOpenDetail('family')}
+                  />
+                )}
+              </div>
             </div>
           </Reveal>
 
@@ -72,7 +84,7 @@ export const FamilyContactFooter: React.FC<FamilyContactFooterProps> = ({
                     aria-label={`Enlarge photo with ${member.name}`}
                     className="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-[#d9823c]/35 bg-[#0c0e13] p-1.5 text-left focus:ring-2 focus:ring-[#f97316] focus:outline-none"
                   >
-                    <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#0c0e13]">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#0c0e13]">
                       {!broken[member.id] ? (
                         <img
                           src={member.photo}
