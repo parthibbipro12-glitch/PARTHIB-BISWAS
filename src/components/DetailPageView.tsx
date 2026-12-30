@@ -427,7 +427,7 @@ export const DetailPageView: React.FC<DetailPageViewProps> = ({
                 <div className="mx-auto max-w-[260px] overflow-hidden rounded-2xl border border-[#d9823c]/50 bg-[#0b0c10] p-2 shadow-[0_20px_50px_-22px_rgba(249,115,22,0.4)]">
                   <img
                     src={ASSETS.profile}
-                    alt="Parthib Biswas portrait"
+                    alt="Parthib Biswas Bipro portrait"
                     className="aspect-[3/4] w-full rounded-xl object-cover object-top"
                   />
                 </div>
@@ -440,7 +440,7 @@ export const DetailPageView: React.FC<DetailPageViewProps> = ({
                   Building things with logic, expressing life with art.
                 </h2>
                 <p className="text-base leading-relaxed text-[#c9cedb]">
-                  I am <strong className="text-[#f4f1ec]">Parthib Biswas</strong> from
+                  I am <strong className="text-[#f4f1ec]">Parthib Biswas Bipro</strong> from
                   Rajbari, Bangladesh — a student at Notre Dame College driven by the blend
                   of engineering discipline and artistic expression. My very first award
                   came in Nursery (2013) for singing, long before robotics kits or Olympiads

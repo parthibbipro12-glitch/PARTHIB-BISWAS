@@ -48,10 +48,10 @@ export const Hero: React.FC = () => {
               </span>
             </div>
 
-            <h1 className="mt-3 font-display text-[clamp(2.4rem,8vw,5.4rem)] leading-[0.98] font-extrabold tracking-tight text-[#f4f1ec] lg:mt-5">
+            <h1 className="mt-3 font-display text-[clamp(2rem,6.6vw,4.6rem)] leading-[1.04] font-extrabold tracking-tight text-[#f4f1ec] lg:mt-5">
               Parthib{' '}
               <span className="bg-gradient-to-r from-[#fb923c] via-[#f97316] to-[#d9823c] bg-clip-text text-transparent">
-                Biswas
+                Biswas Bipro
               </span>
             </h1>
           </div>
@@ -146,7 +146,7 @@ export const Hero: React.FC = () => {
                     {!imgError ? (
                       <img
                         src={ASSETS.profile}
-                        alt="Parthib Biswas wearing his World Robot Games 2026 bronze medal in Japan"
+                        alt="Parthib Biswas Bipro wearing his World Robot Games 2026 bronze medal in Japan"
                         referrerPolicy="no-referrer"
                         onError={() => setImgError(true)}
                         className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -154,10 +154,10 @@ export const Hero: React.FC = () => {
                     ) : (
                       <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
                         <span className="font-display text-3xl font-extrabold text-[#fb923c]">
-                          PB
+                          PBB
                         </span>
                         <span className="mt-2 text-sm text-[#a6abb9]">
-                          Parthib Biswas · Chiba, Japan
+                          Parthib Biswas Bipro · Chiba, Japan
                         </span>
                       </div>
                     )}
