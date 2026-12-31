@@ -264,7 +264,7 @@ export const FamilyContactFooter: React.FC<FamilyContactFooterProps> = ({
             <span>Rajbari, Bangladesh</span>
           </div>
 
-          <p className="tabular-nums">© 2026 Parthib Biswas Bipro. All rights reserved.</p>
+          <p className="tabular-nums">© 2026 Parthib Biswas. All rights reserved.</p>
         </div>
       </footer>
     </>

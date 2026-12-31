@@ -1151,26 +1151,27 @@ export const TRAVEL_STORIES: TravelStory[] = [
   {
     id: 'story-japan-2026',
     country: 'Japan',
-    city: 'Chiba · Chibagin Arena',
+    city: 'Chiba · Tokyo · Tokyo Disneyland · Mount Fuji',
     year: '2026',
     role: 'International Competitor · Team CARE',
     summary:
-      'Represented Bangladesh and Notre Dame College at the World Robot Games Japan 2026 (16–19 November 2026), earning the Bronze Medal (Second Runner-Up) in Innovation Senior.',
+      'Represented Bangladesh and Notre Dame College at the World Robot Games Japan 2026 (16–19 November 2026) at Chibagin Arena, Chiba — earning the Bronze Medal (Second Runner-Up) in Innovation Senior — while exploring Tokyo, Tokyo Disneyland, and Mount Fuji.',
     highlights: [
-      'Competed against international robotics teams inside Chibagin Arena, Chiba.',
-      'Showcased practical innovation hardware and teamwork under global judging standards.',
+      'Competed against international robotics teams inside Chibagin Arena, Chiba and earned the Bronze Medal.',
+      'Explored Tokyo, Tokyo Disneyland, and the iconic views of Mount Fuji across Japan.',
       'Awarded official WRG 2026 Certificate of Achievement & Participation.',
     ],
   },
   {
     id: 'story-india-2018',
     country: 'India',
-    city: 'Cultural & Family Journey',
+    city: 'Kolkata · Mayapur · Ranaghat · Kalyani',
     year: '2018',
     role: 'Early Explorer',
     summary:
-      'First international trip outside Bangladesh in 2018 — sparking lifelong curiosity about new places, cultures, architecture, and perspectives.',
+      'First international trip outside Bangladesh in 2018 — traveling across Kolkata, Mayapur, Ranaghat, and Kalyani, sparking lifelong curiosity about new places, cultures, architecture, and perspectives.',
     highlights: [
+      'Visited Kolkata, Mayapur, Ranaghat, and Kalyani during a memorable family and cultural journey.',
       'Experienced cross-border travel and cultural heritage at a young age.',
       'Marked the start of a growing dream to explore the world through science and learning.',
     ],
@@ -2323,22 +2324,22 @@ export const TRAVEL_STOPS: TravelStop[] = [
   {
     id: 'india-2018',
     country: 'India',
-    city: 'International Visit',
+    city: 'Kolkata, Mayapur, Ranaghat & Kalyani',
     yearLabel: '2018',
     role: 'visited',
-    coordinates: [79.0, 21.5],
+    coordinates: [88.36, 22.57],
     summary:
-      'Visited India in 2018 — an unforgettable first international journey.',
+      'Visited Kolkata, Mayapur, Ranaghat, and Kalyani in 2018 — an unforgettable first international journey.',
   },
   {
     id: 'japan-2026',
     country: 'Japan',
-    city: 'Chibagin Arena, Chiba',
+    city: 'Chiba, Tokyo, Tokyo Disneyland & Mount Fuji',
     yearLabel: '2026',
     role: 'visited',
     coordinates: [140.12, 35.6],
     summary:
-      'Represented Bangladesh at World Robot Games Japan 2026 and won the Bronze Medal in Innovation Senior.',
+      'Won the Bronze Medal in Innovation Senior at World Robot Games Japan 2026 in Chiba, and explored Tokyo, Tokyo Disneyland, and Mount Fuji.',
   },
 ];
 
