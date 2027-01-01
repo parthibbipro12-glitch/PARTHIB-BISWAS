@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Award, ZoomIn } from 'lucide-react';
+import { Award, Info, ZoomIn } from 'lucide-react';
 import {
   CERTIFICATE_CATEGORIES,
+  CERTIFICATE_NICKNAME_NOTE,
   CERTIFICATES,
   type CertificateCategory,
   type CertificateItem,
@@ -30,7 +31,10 @@ export const CertificateGallery: React.FC<CertificateGalleryProps> = ({
   const openItem = (item: CertificateItem) => {
     const idx = filtered.findIndex((c) => c.id === item.id);
     if (idx !== -1) {
-      onSelectCertificates(filtered, idx);
+      onSelectCertificates(
+        filtered.map((cert) => ({ ...cert, note: CERTIFICATE_NICKNAME_NOTE })),
+        idx
+      );
     }
   };
 
@@ -97,8 +101,21 @@ export const CertificateGallery: React.FC<CertificateGalleryProps> = ({
           </div>
         </Reveal>
 
+        {/* Clear N.B. Nickname Notice */}
+        <Reveal delayMs={40}>
+          <div className="mt-7 flex items-start gap-2.5 rounded-2xl border border-[#d9823c]/35 bg-[#15100c]/90 px-4 py-3 text-xs leading-relaxed text-[#d7cbbd] sm:px-5 sm:text-sm">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#fb923c]" />
+            <p>
+              <span className="mr-1.5 font-bold tracking-wide text-[#fb923c] uppercase">
+                N.B.
+              </span>
+              {CERTIFICATE_NICKNAME_NOTE}
+            </p>
+          </div>
+        </Reveal>
+
         {/* Chronological Grid of Unique Certificates */}
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((cert, i) => (
             <Reveal key={cert.id} delayMs={Math.min((i % 3) * 60, 140)}>
               <button

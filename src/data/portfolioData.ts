@@ -21,6 +21,7 @@ import eduBoardChampionsDualImg from '../assets/images/awards/edu-board-champion
 import byaponBigganLekha2026Img from '../assets/images/certs/byapon-biggan-lekha-2026.jpg';
 import byaponPiDayQuiz2026Img from '../assets/images/certs/byapon-pi-day-quiz-2026.jpg';
 import shikhoKrito2025Img from '../assets/images/certs/shikho-krito-2025.jpg';
+import roboverseCampAssociate2026Img from '../assets/images/certs/roboverse-camp-associate-2026.jpg';
 
 // Studio background-removed family portraits (cropped chest-up)
 import fatherStudioImg from '../assets/images/family-father-chest.jpg';
@@ -277,6 +278,13 @@ export const SKILLS: SkillItem[] = [
         detail: 'First place in live science project exhibition after runner-up finishes in 2023.',
       },
       {
+        title: 'ROBOVERSE: Robotics Workshop & Robo-Ideathon 2026',
+        year: '2026',
+        result: 'Camp Associate',
+        organizer: 'Aryabhata Ganit Pathshala, Rajbari',
+        detail: 'Served as Camp Associate (Associate Member) supporting the execution of the Robotics Workshop & Robo-Ideathon on 25 March 2026.',
+      },
+      {
         title: 'Early Science Fair Projects',
         year: '2019–2023',
         result: '1st & 2nd Places',
@@ -284,7 +292,12 @@ export const SKILLS: SkillItem[] = [
         detail: '1st place in Class 6 (2019), followed by 2nd places in both school and regional fairs (2023).',
       },
     ],
-    certIds: ['agp-2025-project-display', 'agp-2023-project', 'rghs-2023-project'],
+    certIds: [
+      'roboverse-camp-associate-2026',
+      'agp-2025-project-display',
+      'agp-2023-project',
+      'rghs-2023-project',
+    ],
     includeWrgCerts: true,
   },
   {
@@ -1186,7 +1199,7 @@ export const TRAVEL_STORIES: TravelStory[] = [
       'Raised in Rajbari with formative school years across Ghatail (Tangail), Rajbari Govt. High School, and Notre Dame College — building a multi-disciplinary journey from 2013 to 2026.',
     highlights: [
       '5 educational milestones from Wisdom Valley (Nursery) to Notre Dame College (HSC 2026).',
-      '45+ verified certificates, dual Education Board Champion crests & regional honors.',
+      '48 verified certificates, dual Education Board Champion crests & regional honors.',
     ],
   },
 ];
@@ -1587,8 +1600,29 @@ export const CERTIFICATE_CATEGORIES: { id: CertificateCategory; label: string }[
   { id: 'early', label: 'Scholarships & Early' },
 ];
 
+export const CERTIFICATE_NICKNAME_NOTE =
+  '“Bipro” is my nickname and is not my official name. It appears on a few handwritten certificates—not online or official records—so please don’t be confused; all documents belong to Parthib Biswas.';
+
 export const CERTIFICATES: CertificateItem[] = [
   // 2026
+  {
+    id: 'roboverse-camp-associate-2026',
+    src: roboverseCampAssociate2026Img,
+    alt: 'Credential of Recognition for ROBOVERSE Robotics Workshop and Robo-Ideathon 2026 awarded to Parthib Biswas as Camp Associate by Aryabhata Ganit Pathshala, Rajbari',
+    title: 'ROBOVERSE: Robotics Workshop & Robo-Ideathon 2026',
+    subtitle: 'Camp Associate · Associate Member, Aryabhata Ganit Pathshala, Rajbari',
+    meta: 'Science & Tech · 25 Mar 2026',
+    category: 'science',
+    categoryLabel: 'Science & Tech',
+    result: 'Camp Associate',
+    organizer: 'Aryabhata Ganit Pathshala, Rajbari',
+    dateLabel: '25 Mar 2026',
+    year: '2026',
+    orientation: 'portrait',
+    fit: 'contain',
+    shortNote:
+      'Awarded a Credential of Recognition for playing a vital role as Camp Associate in executing ROBOVERSE: Robotics Workshop & Robo-Ideathon 2026.',
+  },
   {
     id: 'byapon-biggan-lekha-2026',
     src: byaponBigganLekha2026Img,
@@ -2392,6 +2426,11 @@ export const CONTACT_INFO = {
 } as const;
 
 export const SOCIAL_LINKS = [
+  {
+    name: 'LinkedIn',
+    handle: 'Parthib Biswas',
+    href: 'https://www.linkedin.com/in/parthib-biswas-b12733452?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+  },
   {
     name: 'Facebook',
     handle: 'Parthib Biswas',

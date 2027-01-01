@@ -20,6 +20,7 @@ import {
   BOARD_CHAMPIONS_DUAL_ITEM,
   BOARD_CREST_DETAILS,
   CERTIFICATE_CATEGORIES,
+  CERTIFICATE_NICKNAME_NOTE,
   CERTIFICATES,
   CREST_CORNER_ITEM,
   EDUCATION,
@@ -146,7 +147,7 @@ export const DETAIL_CHAPTERS: ChapterMeta[] = [
     title: 'Certificate',
     highlight: 'Vault',
     subtitle:
-      'Browse and search all 45+ verified certificates and recognition letters with full-screen lightbox zoom.',
+      'Browse and search all 48 verified certificates and recognition letters with full-screen lightbox zoom.',
   },
   {
     id: 'family',
@@ -378,7 +379,15 @@ export const DetailPageView: React.FC<DetailPageViewProps> = ({
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => onSelectLightbox(linkedCertItems, idx)}
+                  onClick={() =>
+                    onSelectLightbox(
+                      linkedCertItems.map((cert) => ({
+                        ...cert,
+                        note: CERTIFICATE_NICKNAME_NOTE,
+                      })),
+                      idx
+                    )
+                  }
                   className="group flex h-full cursor-zoom-in flex-col overflow-hidden rounded-2xl border border-[#3f2c1f]/80 bg-[#0d0f15] p-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#f97316]"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#0b0c10] p-1">
@@ -1243,12 +1252,27 @@ export const DetailPageView: React.FC<DetailPageViewProps> = ({
               </div>
             </div>
 
+            <div className="flex items-start gap-2.5 rounded-2xl border border-[#d9823c]/35 bg-[#15100c]/90 px-4 py-3 text-xs leading-relaxed text-[#d7cbbd] sm:px-5 sm:text-sm">
+              <Award className="mt-0.5 h-4 w-4 shrink-0 text-[#fb923c]" />
+              <p>
+                <span className="mr-1.5 font-bold tracking-wide text-[#fb923c] uppercase">
+                  N.B.
+                </span>
+                {CERTIFICATE_NICKNAME_NOTE}
+              </p>
+            </div>
+
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {filteredCerts.map((cert, idx) => (
                 <button
                   key={cert.id}
                   type="button"
-                  onClick={() => onSelectLightbox(filteredCerts, idx)}
+                  onClick={() =>
+                    onSelectLightbox(
+                      filteredCerts.map((c) => ({ ...c, note: CERTIFICATE_NICKNAME_NOTE })),
+                      idx
+                    )
+                  }
                   className="group flex h-full cursor-zoom-in flex-col overflow-hidden rounded-2xl border border-[#3f2c1f]/80 bg-[#0d0f15] p-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#f97316]"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#0b0c10] p-1">

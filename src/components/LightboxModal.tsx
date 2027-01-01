@@ -9,6 +9,7 @@ export interface LightboxItem {
   subtitle: string;
   meta: string;
   isMedal?: boolean;
+  note?: string;
 }
 
 interface LightboxModalProps {
@@ -142,6 +143,15 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             </button>
           )}
         </div>
+
+        {current.note && (
+          <div className="border-t border-[#3a2a1e] bg-[#16110d] px-5 py-2.5 text-center text-xs leading-relaxed text-[#d7cbbd] sm:px-6">
+            <span className="mr-1.5 font-bold tracking-wide text-[#fb923c] uppercase">
+              N.B.
+            </span>
+            {current.note}
+          </div>
+        )}
 
         <div className="flex items-center justify-between border-t border-[#26211e] px-5 py-3 text-xs text-[#a6abb9] sm:px-6">
           <span className="tabular-nums">

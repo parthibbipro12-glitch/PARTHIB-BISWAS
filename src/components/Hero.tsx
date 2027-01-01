@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Award, MapPin } from 'lucide-react';
-import { ASSETS, HIGHLIGHTS, MARQUEE_ITEMS, ROLES } from '../data/portfolioData';
+import { ArrowDownRight, ArrowUpRight, Award, FileCheck2, MapPin } from 'lucide-react';
+import {
+  ASSETS,
+  CERTIFICATES,
+  HIGHLIGHTS,
+  MARQUEE_ITEMS,
+  ROLES,
+  WRG_CERTIFICATES,
+} from '../data/portfolioData';
 
 export const Hero: React.FC = () => {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -218,6 +225,18 @@ export const Hero: React.FC = () => {
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
+
+            <a
+              href="#certificates"
+              className="group mt-4 inline-flex items-center gap-2 text-xs font-medium text-[#b8becb] transition-colors duration-150 hover:text-[#fb923c]"
+            >
+              <FileCheck2 className="h-3.5 w-3.5 text-[#fb923c]" />
+              <span className="tabular-nums font-semibold text-[#f4f1ec] transition-colors group-hover:text-[#fb923c]">
+                {CERTIFICATES.length + WRG_CERTIFICATES.length} Verified Certificates
+              </span>
+              <span className="text-[#4a5064]">·</span>
+              <span className="text-[#9ca2b2]">View vault</span>
+            </a>
           </div>
         </div>
 

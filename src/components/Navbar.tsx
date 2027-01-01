@@ -36,7 +36,7 @@ const MOBILE_MENU_LINKS: {
   { label: 'Crest Corner', sublabel: 'Board Champions & HD cabinet', href: '#/crests', detailId: 'crests' },
   { label: 'Achievement Journey', sublabel: 'Searchable 2013–2026 log', href: '#/journey', detailId: 'journey' },
   { label: 'World Tour', sublabel: 'Map & travel journal', href: '#/travel', detailId: 'travel' },
-  { label: 'Certificate Vault', sublabel: '45+ verified documents', href: '#/certificates', detailId: 'certificates' },
+  { label: 'Certificate Vault', sublabel: '48 verified documents', href: '#/certificates', detailId: 'certificates' },
   { label: 'Family', sublabel: 'Roots & gratitude', href: '#/family', detailId: 'family' },
   { label: 'Contact', sublabel: 'Email, phone & social', href: '#contact', contactAnchor: true },
 ];
