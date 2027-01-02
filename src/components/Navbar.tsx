@@ -4,6 +4,8 @@ import type { DetailPageId } from './DetailPageView';
 
 interface NavbarProps {
   activeDetailPage: DetailPageId | null;
+  isCvOpen?: boolean;
+  onOpenCv?: () => void;
   onBackHome: (scrollTarget?: string) => void;
   onOpenDetail: (id: DetailPageId) => void;
   theme: 'dark' | 'light';
@@ -27,12 +29,14 @@ const MOBILE_MENU_LINKS: {
   sublabel: string;
   href: string;
   detailId?: DetailPageId;
+  cvLink?: boolean;
   contactAnchor?: boolean;
 }[] = [
   { label: 'Home Overview', sublabel: 'Main scrolling showcase', href: '#home' },
   { label: 'About Me', sublabel: 'Story, philosophy & vision', href: '#/about', detailId: 'about' },
   { label: 'Education Timeline', sublabel: '2013 Nursery to 2026 HSC', href: '#/education', detailId: 'education' },
   { label: 'Skills & Expertise', sublabel: '13 disciplines with details', href: '#/skills', detailId: 'skills' },
+  { label: 'See my CV', sublabel: 'Portfolio Archive · Download PDF', href: '#/cv', cvLink: true },
   { label: 'World Robot Games', sublabel: 'Japan 2026 case study', href: '#/robotics', detailId: 'robotics' },
   { label: 'Medal Corner', sublabel: 'HD rack & medal stories', href: '#/medals', detailId: 'medals' },
   { label: 'Crest Corner', sublabel: 'Board Champions & HD cabinet', href: '#/crests', detailId: 'crests' },
@@ -45,6 +49,8 @@ const MOBILE_MENU_LINKS: {
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeDetailPage,
+  isCvOpen = false,
+  onOpenCv,
   onBackHome,
   onOpenDetail,
   theme,
@@ -178,6 +184,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   ) => {
     e.preventDefault();
     setMenuOpen(false);
+    if (item.cvLink && onOpenCv) {
+      onOpenCv();
+      return;
+    }
     if (item.detailId) {
       onOpenDetail(item.detailId);
       return;
@@ -192,8 +202,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          scrolled || activeDetailPage
+        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 print:hidden ${
+          scrolled || activeDetailPage || isCvOpen
             ? 'border-b border-[#232734] bg-[#0a0b0e]/92 backdrop-blur-md'
             : 'border-b border-transparent bg-transparent'
         }`}
@@ -332,9 +342,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="my-4 flex flex-1 flex-col justify-center divide-y divide-[#1e212b]"
           >
             {MOBILE_MENU_LINKS.map((item, idx) => {
-              const isActive = item.detailId
+              const isActive = item.cvLink
+                ? isCvOpen
+                : item.detailId
                 ? activeDetailPage === item.detailId
-                : !activeDetailPage && idx === 0;
+                : !activeDetailPage && !isCvOpen && idx === 0;
               return (
                 <a
                   key={item.href}

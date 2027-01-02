@@ -3,6 +3,7 @@ import { AboutEducationSkills } from './components/AboutEducationSkills';
 import { AchievementTimeline } from './components/AchievementTimeline';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { CertificateGallery } from './components/CertificateGallery';
+import { CvPageView } from './components/CvPageView';
 import {
   DETAIL_CHAPTERS,
   DetailPageView,
@@ -21,17 +22,21 @@ import { MEDAL_LIGHTBOX_ITEM, SKILLS } from './data/portfolioData';
 const VALID_STATIC_IDS = new Set<string>(DETAIL_CHAPTERS.map((c) => c.id));
 const VALID_SKILL_IDS = new Set<string>(SKILLS.map((s) => s.id));
 
-function detailIdToHash(id: DetailPageId): string {
+type AppPageId = DetailPageId | 'cv';
+
+function detailIdToHash(id: AppPageId): string {
+  if (id === 'cv') return '#/cv';
   if (id.startsWith('skill:')) {
     return `#/skill/${id.slice(6)}`;
   }
   return `#/${id}`;
 }
 
-function parseDetailFromHash(): DetailPageId | null {
+function parseDetailFromHash(): AppPageId | null {
   const hash = window.location.hash;
   if (!hash.startsWith('#/')) return null;
   const raw = hash.slice(2).split('?')[0];
+  if (raw === 'cv') return 'cv';
   if (raw.startsWith('skill/')) {
     const skillId = raw.slice(6);
     return VALID_SKILL_IDS.has(skillId) ? (`skill:${skillId}` as DetailPageId) : null;
@@ -39,7 +44,8 @@ function parseDetailFromHash(): DetailPageId | null {
   return VALID_STATIC_IDS.has(raw) ? (raw as DetailPageId) : null;
 }
 
-function getReturnSectionForDetail(id: DetailPageId): string {
+function getReturnSectionForDetail(id: AppPageId): string {
+  if (id === 'cv') return 'home';
   if (id.startsWith('skill:')) return 'skills';
   switch (id) {
     case 'about':
@@ -86,11 +92,11 @@ function scrollToSectionInstant(target: string) {
 }
 
 export default function App() {
-  const [activeDetailPage, setActiveDetailPage] = useState<DetailPageId | null>(() =>
+  const [activeDetailPage, setActiveDetailPage] = useState<AppPageId | null>(() =>
     typeof window !== 'undefined' ? parseDetailFromHash() : null
   );
   const initialDetail = typeof window !== 'undefined' ? parseDetailFromHash() : null;
-  const prevDetailRef = useRef<DetailPageId | null>(initialDetail);
+  const prevDetailRef = useRef<AppPageId | null>(initialDetail);
   const returnSectionRef = useRef<string | null>(
     initialDetail ? getReturnSectionForDetail(initialDetail) : null
   );
@@ -143,7 +149,7 @@ export default function App() {
     setLightboxIndex(null);
   };
 
-  const openDetail = useCallback((id: DetailPageId) => {
+  const openDetail = useCallback((id: AppPageId) => {
     const returnSection = getReturnSectionForDetail(id);
     returnSectionRef.current = returnSection;
     prevDetailRef.current = id;
@@ -243,7 +249,9 @@ export default function App() {
     <div className="relative min-h-screen overflow-x-clip text-[#f4f1ec]">
       <AmbientBackdrop theme={theme} />
       <Navbar
-        activeDetailPage={activeDetailPage}
+        activeDetailPage={activeDetailPage === 'cv' ? null : activeDetailPage}
+        isCvOpen={activeDetailPage === 'cv'}
+        onOpenCv={() => openDetail('cv')}
         onBackHome={backToHome}
         onOpenDetail={openDetail}
         theme={theme}
@@ -251,7 +259,14 @@ export default function App() {
       />
 
       <main>
-        {activeDetailPage ? (
+        {activeDetailPage === 'cv' ? (
+          <CvPageView
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onBackHome={() => backToHome('home')}
+            onOpenSection={(id) => openDetail(id)}
+          />
+        ) : activeDetailPage ? (
           <DetailPageView
             pageId={activeDetailPage}
             onBackHome={() =>
@@ -264,7 +279,7 @@ export default function App() {
           />
         ) : (
           <>
-            <Hero />
+            <Hero onOpenCv={() => openDetail('cv')} />
             <AboutEducationSkills onOpenDetail={openDetail} />
             <RoboticsShowcase
               onOpenMedal={openMedal}

@@ -601,3 +601,67 @@ html.light .card-sheen::before {
   );
 }
 
+/* ==========================================================================
+   Theme-Preserving A4 Print / Save-as-PDF Styles for the Live CV Page
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  html.dark,
+  html.dark body {
+    background-color: #0e0c0a !important;
+  }
+
+  html.light,
+  html.light body {
+    background-color: #ffffff !important;
+  }
+
+  header,
+  .cv-no-print,
+  button[aria-label="Back to top"] {
+    display: none !important;
+  }
+
+  .cv-page-root {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .cv-print-sheet {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    width: 210mm !important;
+    max-width: 210mm !important;
+    margin: 0 !important;
+  }
+
+  .cv-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Keep fixed ambient backdrop out of PDF pages */
+  div[aria-hidden="true"].fixed {
+    display: none !important;
+  }
+}

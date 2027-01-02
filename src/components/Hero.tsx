@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Award, MapPin } from 'lucide-react';
-import { ASSETS, HIGHLIGHTS, MARQUEE_ITEMS, ROLES } from '../data/portfolioData';
+import { ArrowDownRight, ArrowUpRight, Award, FileText, MapPin } from 'lucide-react';
+import { ACHIEVEMENT_TALLY, ASSETS, HIGHLIGHTS, MARQUEE_ITEMS, ROLES } from '../data/portfolioData';
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  onOpenCv: () => void;
+}
+
+export const Hero: React.FC<HeroProps> = ({ onOpenCv }) => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [imgError, setImgError] = useState(false);
 
@@ -202,7 +206,7 @@ export const Hero: React.FC = () => {
               are what I love. I won a bronze medal at the World Robot Games 2026 in Japan.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 lg:mt-8 lg:justify-start">
+            <div className="mt-7 flex flex-wrap items-start justify-center gap-3.5 sm:gap-4 lg:mt-8 lg:justify-start">
               <a
                 href="#wrg"
                 className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#f97316] px-6 py-3 text-sm font-bold whitespace-nowrap text-[#140b05] shadow-[0_10px_30px_-10px_rgba(249,115,22,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#fb923c]"
@@ -210,13 +214,39 @@ export const Hero: React.FC = () => {
                 See my WRG medal
                 <ArrowDownRight className="h-4 w-4" />
               </a>
-              <a
-                href="#skills"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#323748] bg-[#13151d] px-6 py-3 text-sm font-semibold whitespace-nowrap text-[#f4f1ec] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#f97316] hover:text-[#fb923c]"
-              >
-                See my skills
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+
+              <div className="flex flex-col items-stretch gap-2.5">
+                <a
+                  href="#skills"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-[#323748] bg-[#13151d] px-6 py-3 text-sm font-semibold whitespace-nowrap text-[#f4f1ec] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#f97316] hover:text-[#fb923c]"
+                >
+                  See my skills
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={onOpenCv}
+                  className="group relative inline-flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-2xl border border-[#3a2a1e] bg-gradient-to-r from-[#17120e] via-[#101218] to-[#101218] px-4 py-2.5 text-left shadow-[0_10px_28px_-16px_rgba(249,115,22,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#f97316]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#f97316]/75 to-transparent opacity-70 transition-opacity duration-200 group-hover:opacity-100"
+                  />
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#3a2a1e] bg-[#1e1510] text-[#fb923c] transition-colors group-hover:border-[#f97316]/70">
+                    <FileText className="h-4 w-4" />
+                  </span>
+                  <span className="flex flex-col leading-tight">
+                    <span className="text-sm font-bold text-[#f4f1ec] transition-colors group-hover:text-[#fb923c]">
+                      See my CV
+                    </span>
+                    <span className="text-[10px] font-medium tracking-wider text-[#d9a87e]/85 uppercase">
+                      Portfolio Archive
+                    </span>
+                  </span>
+                  <ArrowUpRight className="ml-1 h-4 w-4 shrink-0 text-[#787f91] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#fb923c]" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -230,10 +260,10 @@ export const Hero: React.FC = () => {
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-3.5 sm:grid-cols-4 sm:gap-y-0">
             {[
-              { value: '55', label: 'Certificates', href: '#certificates' },
-              { value: '32', label: 'Medals', href: '#medals' },
-              { value: '35', label: 'Crests', href: '#crests' },
-              { value: '8', label: 'Trophies', href: '#crests' },
+              { value: String(ACHIEVEMENT_TALLY.certificates), label: 'Certificates', href: '#certificates' },
+              { value: String(ACHIEVEMENT_TALLY.medals), label: 'Medals', href: '#medals' },
+              { value: String(ACHIEVEMENT_TALLY.crests), label: 'Crests', href: '#crests' },
+              { value: String(ACHIEVEMENT_TALLY.trophies), label: 'Trophies', href: '#crests' },
             ].map((stat) => (
               <a
                 key={stat.label}

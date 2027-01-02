@@ -38,6 +38,13 @@ export const ASSETS = {
 
 export const ROLES = ['an innovator', 'a singer', 'a writer', 'a debater'] as const;
 
+export const ACHIEVEMENT_TALLY = {
+  certificates: 55,
+  medals: 32,
+  crests: 35,
+  trophies: 8,
+} as const;
+
 export const HIGHLIGHTS = [
   {
     value: 'Bronze',
