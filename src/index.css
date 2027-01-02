@@ -284,3 +284,320 @@
     display: none;
   }
 }
+
+/* ==========================================================================
+   Warm Ivory & Burnt-Orange Bronze Light Mode (strictly scoped to html.light)
+   Dark mode (default) remains 100% untouched.
+   ========================================================================== */
+html.light {
+  background-color: #faf6f0;
+  color: #1c1713;
+  color-scheme: light;
+}
+
+html.light body {
+  background-color: #faf6f0;
+  color: #1c1713;
+}
+
+/* Smooth theme transition on root & surfaces */
+html,
+body,
+header,
+footer,
+section {
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+/* Primary Page Canvas & Translucent Bars */
+html.light .bg-\[\#0a0b0e\],
+html.light .bg-\[\#08090c\] {
+  background-color: #faf6f0;
+}
+
+html.light .bg-\[\#0a0b0e\]\/98 {
+  background-color: rgba(250, 246, 240, 0.98);
+}
+
+html.light .bg-\[\#0a0b0e\]\/92 {
+  background-color: rgba(250, 246, 240, 0.92);
+}
+
+html.light .bg-\[\#0a0b0e\]\/88,
+html.light .bg-\[\#0a0b0e\]\/85 {
+  background-color: rgba(255, 252, 248, 0.9);
+}
+
+html.light .bg-\[\#0e0f14\]\/95,
+html.light .bg-\[\#0e1016\]\/90,
+html.light .bg-\[\#0b0d12\]\/90 {
+  background-color: rgba(255, 252, 247, 0.94);
+}
+
+html.light .bg-\[\#12100f\]\/90,
+html.light .bg-\[\#14110e\]\/90,
+html.light .bg-\[\#141210\]\/90,
+html.light .bg-\[\#15100c\]\/90 {
+  background-color: rgba(246, 238, 227, 0.94);
+}
+
+/* Crisp White / Warm Cream Cards & Nested Panels */
+html.light .bg-\[\#090a0d\],
+html.light .bg-\[\#090b10\],
+html.light .bg-\[\#0b0c10\],
+html.light .bg-\[\#0b0d12\],
+html.light .bg-\[\#0c0d11\],
+html.light .bg-\[\#0c0e13\],
+html.light .bg-\[\#0d0f14\],
+html.light .bg-\[\#0d0f15\],
+html.light .bg-\[\#0e1016\],
+html.light .bg-\[\#0f1014\],
+html.light .bg-\[\#0f1116\],
+html.light .bg-\[\#101218\],
+html.light .bg-\[\#111319\] {
+  background-color: #ffffff;
+}
+
+/* Recessed Chips, Inputs, Badges & Button Surfaces */
+html.light .bg-\[\#12100e\],
+html.light .bg-\[\#121014\],
+html.light .bg-\[\#121114\],
+html.light .bg-\[\#12141b\],
+html.light .bg-\[\#131214\],
+html.light .bg-\[\#131215\],
+html.light .bg-\[\#13151d\],
+html.light .bg-\[\#14110f\],
+html.light .bg-\[\#16110d\],
+html.light .bg-\[\#171310\],
+html.light .bg-\[\#171412\],
+html.light .bg-\[\#18130e\],
+html.light .bg-\[\#1a130d\],
+html.light .bg-\[\#1a140f\],
+html.light .bg-\[\#1d212c\],
+html.light .bg-\[\#1e1510\] {
+  background-color: #f4ece1;
+}
+
+html.light .bg-\[\#1a1c24\]\/50 {
+  background-color: rgba(226, 214, 198, 0.7);
+}
+
+/* Dark Gradient Stops → Soft Warm Editorial Ivory Gradients */
+html.light .from-\[\#131110\],
+html.light .from-\[\#14110f\],
+html.light .from-\[\#15110e\],
+html.light .from-\[\#16120e\],
+html.light .from-\[\#161210\],
+html.light .from-\[\#17120e\],
+html.light .from-\[\#17120e\]\/95,
+html.light .from-\[\#18130e\],
+html.light .from-\[\#1a130c\],
+html.light .from-\[\#1a140f\] {
+  --tw-gradient-from: #fffaf3;
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+html.light .via-\[\#0e1016\],
+html.light .via-\[\#101218\],
+html.light .via-\[\#101218\]\/95,
+html.light .via-\[\#11131a\] {
+  --tw-gradient-via: #ffffff;
+  --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-via-stops);
+}
+
+html.light .to-\[\#0a0b0e\],
+html.light .to-\[\#0b0d12\],
+html.light .to-\[\#0c0e13\],
+html.light .to-\[\#0c0e13\]\/95,
+html.light .to-\[\#0d0f15\],
+html.light .to-\[\#0e1016\],
+html.light .to-\[\#101218\],
+html.light .to-\[\#15110e\]\/95 {
+  --tw-gradient-to: #f5ede2;
+}
+
+/* Warm Photo Overlay Gradients stay soft */
+html.light .from-\[\#0a0b0e\]\/70 {
+  --tw-gradient-from: rgba(28, 23, 19, 0.55);
+}
+
+html.light .from-\[\#090a0d\]\/45 {
+  --tw-gradient-from: rgba(28, 23, 19, 0.35);
+}
+
+/* Borders & Dividers → Warm Sand / Bronze Hairlines */
+html.light .border-\[\#1c202c\],
+html.light .border-\[\#1e212b\],
+html.light .border-\[\#1e222e\],
+html.light .border-\[\#1f2430\],
+html.light .border-\[\#231f1b\],
+html.light .border-\[\#23201c\],
+html.light .border-\[\#23201e\],
+html.light .border-\[\#232734\],
+html.light .border-\[\#261f1a\],
+html.light .border-\[\#26211e\],
+html.light .border-\[\#262b39\] {
+  border-color: #e6dacb;
+}
+
+html.light .border-\[\#2a221c\],
+html.light .border-\[\#2a221d\],
+html.light .border-\[\#2a2f3d\],
+html.light .border-\[\#2c221b\],
+html.light .border-\[\#2c2520\],
+html.light .border-\[\#2d231c\],
+html.light .border-\[\#2d241e\],
+html.light .border-\[\#2d251f\],
+html.light .border-\[\#2f2620\],
+html.light .border-\[\#32261d\],
+html.light .border-\[\#323748\],
+html.light .border-\[\#38291d\],
+html.light .border-\[\#3a2a1e\],
+html.light .border-\[\#3a2a1e\]\/90,
+html.light .border-\[\#3a2c22\],
+html.light .border-\[\#3a2d24\],
+html.light .border-\[\#3d2b1e\],
+html.light .border-\[\#3d2b1e\]\/90,
+html.light .border-\[\#3f2c1f\]\/80,
+html.light .border-\[\#4a3220\],
+html.light .border-\[\#4a3220\]\/80 {
+  border-color: #d8c7b2;
+}
+
+html.light .divide-\[\#1b1f2a\] > :not(:first-child),
+html.light .divide-\[\#1e212b\] > :not(:first-child),
+html.light .divide-\[\#1e222e\] > :not(:first-child),
+html.light .divide-\[\#1f2430\] > :not(:first-child) {
+  border-color: #e6dacb;
+}
+
+/* Typography — Rich Espresso & Slate Contrast (WCAG AA+) */
+html.light .text-\[\#f4f1ec\] {
+  color: #1c1713;
+}
+
+html.light .text-\[\#d4d8e3\],
+html.light .text-\[\#c9cedb\],
+html.light .text-\[\#c8cdd9\],
+html.light .text-\[\#c4cad8\],
+html.light .text-\[\#c2c7d4\],
+html.light .text-\[\#d7cbbd\] {
+  color: #3a312a;
+}
+
+html.light .text-\[\#b4b9c7\],
+html.light .text-\[\#a6abb9\],
+html.light .text-\[\#9ca2b2\] {
+  color: #5a4f45;
+}
+
+html.light .text-\[\#8d94a6\],
+html.light .text-\[\#787f91\],
+html.light .text-\[\#7c614c\],
+html.light .text-\[\#5c4a3c\],
+html.light .text-\[\#4a5064\],
+html.light .text-\[\#3a4052\] {
+  color: #786a5e;
+}
+
+html.light .placeholder-\[\#6b7280\]::placeholder,
+html.light .placeholder\:text-\[\#787f91\]::placeholder {
+  color: #8b7e72;
+}
+
+/* Accessible Warm Burnt-Orange Accents on Ivory */
+html.light .text-\[\#fb923c\] {
+  color: #c2410c;
+}
+
+html.light .text-\[\#fdba74\] {
+  color: #9a3412;
+}
+
+html.light .text-\[\#d9a87e\],
+html.light .text-\[\#d9a87e\]\/85 {
+  color: #9a5a24;
+}
+
+html.light .text-\[\#d9823c\],
+html.light .text-\[\#f97316\] {
+  color: #ea580c;
+}
+
+/* Primary gradient display headings pop warmly on ivory */
+html.light .bg-clip-text.from-\[\#fb923c\] {
+  --tw-gradient-from: #ea580c;
+}
+
+html.light .bg-clip-text.to-\[\#d9823c\] {
+  --tw-gradient-to: #9a3412;
+}
+
+/* Solid Orange Primary Buttons stay bold and ultra-crisp */
+html.light .bg-\[\#f97316\] {
+  background-color: #ea580c;
+}
+
+html.light .bg-\[\#f97316\].text-\[\#140b05\],
+html.light .bg-\[\#fb923c\].text-\[\#140b05\] {
+  color: #ffffff;
+}
+
+html.light .hover\:bg-\[\#fb923c\]:hover {
+  background-color: #c2410c;
+}
+
+html.light .hover\:text-\[\#f4f1ec\]:hover {
+  color: #1c1713;
+}
+
+html.light .hover\:text-\[\#fb923c\]:hover {
+  color: #c2410c;
+}
+
+html.light .hover\:text-\[\#fdba74\]:hover {
+  color: #9a3412;
+}
+
+html.light .group:hover .group-hover\:text-\[\#f4f1ec\] {
+  color: #1c1713;
+}
+
+html.light .group:hover .group-hover\:text-\[\#fb923c\] {
+  color: #c2410c;
+}
+
+html.light .group:hover .group-hover\:text-\[\#fdba74\] {
+  color: #9a3412;
+}
+
+/* Subtle luxury card elevation in Light Mode */
+html.light .shadow-\[0_14px_34px_-22px_rgba\(249\,115\,22\,0\.28\)\],
+html.light .shadow-\[0_14px_34px_-22px_rgba\(249\,115\,22\,0\.3\)\],
+html.light .shadow-\[0_12px_34px_-22px_rgba\(249\,115\,22\,0\.22\)\] {
+  box-shadow: 0 10px 28px -18px rgba(120, 72, 32, 0.18), 0 1px 2px rgba(28, 23, 19, 0.04);
+}
+
+html.light .shadow-\[0_26px_70px_-28px_rgba\(249\,115\,22\,0\.28\)\],
+html.light .shadow-\[0_24px_70px_-24px_rgba\(249\,115\,22\,0\.28\)\],
+html.light .shadow-\[0_22px_60px_-24px_rgba\(249\,115\,22\,0\.3\)\] {
+  box-shadow: 0 18px 48px -22px rgba(120, 72, 32, 0.2), 0 2px 6px rgba(28, 23, 19, 0.05);
+}
+
+/* Keep Lightbox modal overlay crisp & dimmed */
+html.light .bg-black\/90 {
+  background-color: rgba(28, 23, 19, 0.78);
+}
+
+/* Preserve light sheen subtlety on ivory cards */
+html.light .card-sheen::before {
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(234, 88, 12, 0.06) 48%,
+    rgba(251, 146, 60, 0.11) 52%,
+    transparent 70%
+  );
+}
+

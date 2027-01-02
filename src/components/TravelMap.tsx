@@ -24,9 +24,11 @@ const MAP_HEIGHT = 500;
 
 interface TravelMapProps {
   onOpenDetail?: (id: DetailPageId) => void;
+  theme?: 'dark' | 'light';
 }
 
-export const TravelMap: React.FC<TravelMapProps> = ({ onOpenDetail }) => {
+export const TravelMap: React.FC<TravelMapProps> = ({ onOpenDetail, theme = 'dark' }) => {
+  const isLight = theme === 'light';
   const [scope, setScope] = useState<MapScope>('asia');
   const [activeId, setActiveId] = useState<string>('japan-2026');
 
@@ -160,7 +162,12 @@ export const TravelMap: React.FC<TravelMapProps> = ({ onOpenDetail }) => {
                 </defs>
 
                 {/* Subtle graticule grid lines */}
-                <g opacity="0.16" stroke="#4a3a2e" strokeWidth="0.6" fill="none">
+                <g
+                  opacity={isLight ? '0.45' : '0.16'}
+                  stroke={isLight ? '#d5c7b5' : '#4a3a2e'}
+                  strokeWidth="0.6"
+                  fill="none"
+                >
                   {[100, 200, 300, 400].map((y) => (
                     <line key={`h-${y}`} x1="0" y1={y} x2={MAP_WIDTH} y2={y} />
                   ))}
@@ -182,17 +189,35 @@ export const TravelMap: React.FC<TravelMapProps> = ({ onOpenDetail }) => {
                       (idStr === '356' && activeId === 'india-2018') ||
                       (idStr === '392' && activeId === 'japan-2026');
 
-                    let fill = '#161a24';
-                    let stroke = '#252a38';
+                    let fill = isLight ? '#e4dacb' : '#161a24';
+                    let stroke = isLight ? '#cbbda9' : '#252a38';
                     let strokeWidth = 0.6;
 
                     if (role === 'home') {
-                      fill = isSelected ? '#fdba74' : '#d9823c';
-                      stroke = '#fde68a';
+                      fill = isLight
+                        ? isSelected
+                          ? '#d97706'
+                          : '#b45309'
+                        : isSelected
+                          ? '#fdba74'
+                          : '#d9823c';
+                      stroke = isLight ? '#78350f' : '#fde68a';
                       strokeWidth = 1.2;
                     } else if (role === 'visited') {
-                      fill = isSelected ? '#f97316' : '#7c3f18';
-                      stroke = isSelected ? '#fdba74' : '#d9823c';
+                      fill = isLight
+                        ? isSelected
+                          ? '#ea580c'
+                          : '#fdba74'
+                        : isSelected
+                          ? '#f97316'
+                          : '#7c3f18';
+                      stroke = isLight
+                        ? isSelected
+                          ? '#9a3412'
+                          : '#c2410c'
+                        : isSelected
+                          ? '#fdba74'
+                          : '#d9823c';
                       strokeWidth = isSelected ? 1.4 : 0.9;
                     }
 
@@ -282,8 +307,16 @@ export const TravelMap: React.FC<TravelMapProps> = ({ onOpenDetail }) => {
                         cx={x}
                         cy={y}
                         r={isActive ? 6 : 4.5}
-                        fill={isHome ? '#fde68a' : '#fb923c'}
-                        stroke="#0a0b0e"
+                        fill={
+                          isLight
+                            ? isHome
+                              ? '#b45309'
+                              : '#ea580c'
+                            : isHome
+                              ? '#fde68a'
+                              : '#fb923c'
+                        }
+                        stroke={isLight ? '#faf6f0' : '#0a0b0e'}
                         strokeWidth={2}
                         filter={isActive ? 'url(#pinGlow)' : undefined}
                       />
@@ -294,8 +327,16 @@ export const TravelMap: React.FC<TravelMapProps> = ({ onOpenDetail }) => {
                         textAnchor={anchor}
                         fontSize={scope === 'asia' ? 13 : 11}
                         fontWeight={700}
-                        fill={isActive ? '#f4f1ec' : '#c9cedb'}
-                        stroke="#090b10"
+                        fill={
+                          isLight
+                            ? isActive
+                              ? '#1c1713'
+                              : '#4a3f35'
+                            : isActive
+                              ? '#f4f1ec'
+                              : '#c9cedb'
+                        }
+                        stroke={isLight ? '#f4ede3' : '#090b10'}
                         strokeWidth={4}
                         paintOrder="stroke"
                       >

@@ -1,12 +1,16 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
   Check,
   CheckCircle2,
   Copy,
+  Facebook,
   Heart,
+  Instagram,
+  Linkedin,
   Mail,
+  MessageCircle,
   Phone,
   Send,
   ZoomIn,
@@ -42,7 +46,27 @@ export const FamilyContactFooter: React.FC<FamilyContactFooterProps> = ({
     plainText: string;
   } | null>(null);
   const [copiedMsg, setCopiedMsg] = useState(false);
+  const [dhakaTime, setDhakaTime] = useState<string>('');
   const mailtoRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const formatDhaka = () => {
+      try {
+        return new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Dhaka',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        }).format(new Date());
+      } catch {
+        return '';
+      }
+    };
+    setDhakaTime(formatDhaka());
+    const id = window.setInterval(() => setDhakaTime(formatDhaka()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const featuredParents = FAMILY.filter((member) => member.photo);
   const otherMembers = FAMILY.filter((member) => !member.photo);
@@ -581,17 +605,106 @@ export const FamilyContactFooter: React.FC<FamilyContactFooterProps> = ({
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-[#1c202c] py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs text-[#8d94a6] sm:flex-row sm:px-8">
-          <div className="flex items-center gap-3">
-            <span className="font-display text-sm font-extrabold text-[#f4f1ec]">
-              Parthib<span className="text-[#f97316]">.</span>
-            </span>
-            <span className="text-[#3a4052]">·</span>
-            <span>Rajbari, Bangladesh</span>
-          </div>
+      <footer className="border-t border-[#1c202c] py-12 sm:py-14">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="flex flex-col gap-8">
+            {/* Top block: Name, tagline, and circular icon buttons */}
+            <div>
+              <a
+                href="#home"
+                className="font-display inline-flex items-baseline text-2xl font-extrabold tracking-tight text-[#f4f1ec] transition-opacity hover:opacity-85 sm:text-3xl"
+              >
+                Parthib<span className="text-[#f97316]">.</span>
+              </a>
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-[#a6abb9]">
+                Robotics · Music · Writing · Debate
+              </p>
 
-          <p className="tabular-nums">© 2026 Parthib Biswas. All rights reserved.</p>
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                {[
+                  {
+                    label: 'Email Parthib Biswas',
+                    href: `mailto:${CONTACT_INFO.email}`,
+                    external: false,
+                    icon: Mail,
+                  },
+                  {
+                    label: 'Call Parthib Biswas',
+                    href: `tel:${CONTACT_INFO.phone}`,
+                    external: false,
+                    icon: Phone,
+                  },
+                  {
+                    label: 'Send a message',
+                    href: '#contact',
+                    external: false,
+                    icon: MessageCircle,
+                  },
+                  ...SOCIAL_LINKS.map((link) => ({
+                    label: link.name,
+                    href: link.href,
+                    external: true,
+                    icon:
+                      link.name === 'LinkedIn'
+                        ? Linkedin
+                        : link.name === 'Facebook'
+                          ? Facebook
+                          : Instagram,
+                  })),
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target={item.external ? '_blank' : undefined}
+                      rel={item.external ? 'noopener noreferrer' : undefined}
+                      aria-label={item.label}
+                      title={item.label}
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2f2620] bg-[#121114] text-[#f4f1ec] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#f97316] hover:text-[#fb923c]"
+                    >
+                      <Icon className="h-[18px] w-[18px]" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Middle block: Live Bangladesh time & tech note */}
+            <div className="flex flex-col gap-3 border-y border-dashed border-[#2c2520] py-6 text-xs text-[#9ca2b2] sm:flex-row sm:items-center sm:justify-between sm:text-sm">
+              <div className="space-y-1.5">
+                <p className="inline-flex items-center gap-2 font-medium text-[#d4d8e3]">
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full bg-[#22c55e] shadow-[0_0_8px_rgba(34,197,94,0.85)]"
+                  />
+                  <span className="tabular-nums font-mono tracking-tight">
+                    Dhaka {dhakaTime || '--:--:--'} GMT+6
+                  </span>
+                </p>
+                <p className="text-xs text-[#8d94a6]">
+                  Built with React · TypeScript · Tailwind CSS · Vite
+                </p>
+              </div>
+              <p className="text-xs text-[#8d94a6] sm:text-right">
+                Updated January 2027 · Rajbari, Bangladesh
+              </p>
+            </div>
+
+            {/* Bottom block: Copyright & credit */}
+            <div className="flex flex-col gap-2 text-xs sm:flex-row sm:items-center sm:justify-between sm:text-sm">
+              <p className="tabular-nums text-[#a6abb9]">© 2027 Parthib Biswas. All rights reserved.</p>
+              <a
+                href={SOCIAL_LINKS[0].href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-[#fb923c] transition-colors hover:text-[#fdba74]"
+              >
+                Designed &amp; developed by Parthib Biswas
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
         </div>
       </footer>
     </>

@@ -599,40 +599,44 @@ export const SKILLS: SkillItem[] = [
     emoji: '📰',
     category: 'communication',
     categoryLabel: 'Communication',
-    focusLabel: 'Champion (1st Place)',
-    level: 85,
+    focusLabel: '3× District Champion',
+    level: 90,
     summary:
-      'Back-to-back 1st place in Wall Magazine curation, visual layout, science journalism, and storytelling at regional science fests.',
+      '3× District Champion, 2× 1st Runner-Up, and 2× 2nd Runner-Up in Wall Magazine (দেয়াল পত্রিকা) curation, visual layout, and science journalism.',
     deepDescription:
-      'Leading content editing, visual typography, illustration direction, and scientific curation across hand-crafted wall magazines (দেয়াল পত্রিকা) for four consecutive years.',
+      'Leading content editing, visual typography, illustration direction, and scientific curation across hand-crafted wall magazines (দেয়াল পত্রিকা) — earning 7 district-level podium finishes across consecutive competitions.',
     achievements: [
       {
-        title: 'Wall Magazine — 4th Math & Science Fest',
-        year: '2025',
-        result: 'Champion (1st)',
-        organizer: 'Aryabhata Ganit Pathshala',
-        detail: 'Defended top title in the Higher Secondary division.',
+        title: 'Wall Magazine — District Champion (3×)',
+        year: '2024–2025',
+        result: 'Champion (3×)',
+        organizer: 'District Science & Career Fests',
+        detail:
+          '3× District Champion titles including 4th Math & Science Fest (2025), 3rd Math & Science Fest (2024), and 3rd Career Fest (2024).',
       },
       {
-        title: 'Wall Magazine — 3rd Math & Science Fest',
-        year: '2024',
-        result: '1st Place',
-        organizer: 'Aryabhata Ganit Pathshala',
-        detail: 'Curated science stories and visual layout for 1st place win.',
+        title: 'Wall Magazine — 1st Runner-Up (2×)',
+        year: 'District Level',
+        result: '2nd Place (2×)',
+        organizer: 'District & Regional Fests',
+        detail:
+          'Twice awarded 1st Runner-Up (2nd Place) including RGHS 7th Math & Science Fest (2023) and district wall magazine editions.',
       },
       {
-        title: 'Wall Magazine — 3rd Career Fest',
-        year: '2024',
-        result: '1st Place',
-        organizer: 'Career Club of Rajbari',
-        detail: 'Top prize in the দেয়াল পত্রিকা editorial showcase.',
+        title: 'Wall Magazine — 2nd Runner-Up (2×)',
+        year: 'District Level',
+        result: '3rd Place (2×)',
+        organizer: 'District & Regional Fests',
+        detail:
+          'Twice earned 2nd Runner-Up (3rd Place) including Aryabhata Ganit Pathshala 2nd Math & Science Fest (2023) and district wall magazine competitions.',
       },
       {
-        title: 'School & Regional Wall Magazines',
-        year: '2019–2023',
-        result: '1st, 2nd & 3rd',
-        organizer: 'RGHS & Aryabhata Ganit Pathshala',
-        detail: '1st (2019), 2nd at RGHS 7th Fest (2023), and 3rd at AGP 2nd Fest (2023).',
+        title: 'School Wall Magazine Foundations',
+        year: '2019–2025',
+        result: '7× District Podiums',
+        organizer: 'RGHS, AGP & Career Club of Rajbari',
+        detail:
+          'Consistent leadership in hand-crafted science editorial design, illustration layout, and storytelling since Class 6 (2019).',
       },
     ],
     certIds: [

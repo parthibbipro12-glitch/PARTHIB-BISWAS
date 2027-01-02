@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import type { DetailPageId } from './DetailPageView';
 
 interface NavbarProps {
   activeDetailPage: DetailPageId | null;
   onBackHome: (scrollTarget?: string) => void;
   onOpenDetail: (id: DetailPageId) => void;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
 }
 
 const NAV_LINKS: { label: string; href: string; id: string; detailId?: DetailPageId }[] = [
@@ -45,6 +47,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   activeDetailPage,
   onBackHome,
   onOpenDetail,
+  theme,
+  onToggleTheme,
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -248,8 +252,22 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </nav>
 
-          {/* Zone 3: Contact CTA + Mobile 3-bar hamburger */}
+          {/* Zone 3: Theme Toggle + Contact CTA + Mobile 3-bar hamburger */}
           <div className="flex shrink-0 items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#3a2a1e] bg-[#131214] text-[#f4f1ec] transition-all duration-150 hover:border-[#f97316] hover:text-[#fb923c]"
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-[18px] w-[18px]" />
+              ) : (
+                <Moon className="h-[18px] w-[18px]" />
+              )}
+            </button>
+
             <a
               href="#contact"
               onClick={(e) => {

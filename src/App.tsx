@@ -96,6 +96,38 @@ export default function App() {
   );
   const [lightboxItems, setLightboxItems] = useState<LightboxItem[]>([]);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window === 'undefined') return 'dark';
+    try {
+      return window.localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'light') {
+      root.classList.remove('dark');
+      root.classList.add('light');
+    } else {
+      root.classList.remove('light');
+      root.classList.add('dark');
+    }
+    try {
+      window.localStorage.setItem('theme', theme);
+    } catch {
+      // Ignore storage quota / privacy mode errors
+    }
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'light' ? '#faf6f0' : '#0a0b0e');
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const openMedal = () => {
     setLightboxItems([MEDAL_LIGHTBOX_ITEM]);
@@ -209,11 +241,13 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip text-[#f4f1ec]">
-      <AmbientBackdrop />
+      <AmbientBackdrop theme={theme} />
       <Navbar
         activeDetailPage={activeDetailPage}
         onBackHome={backToHome}
         onOpenDetail={openDetail}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       <main>
@@ -242,7 +276,7 @@ export default function App() {
               onOpenDetail={openDetail}
             />
             <AchievementTimeline onOpenDetail={openDetail} />
-            <TravelMap onOpenDetail={openDetail} />
+            <TravelMap onOpenDetail={openDetail} theme={theme} />
             <CertificateGallery
               onSelectCertificates={openLightboxCollection}
               onOpenDetail={openDetail}

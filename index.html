@@ -16,6 +16,23 @@
     <meta name="robots" content="index, follow" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#0a0b0e" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var root = document.documentElement;
+          if (t === 'light') {
+            root.classList.remove('dark');
+            root.classList.add('light');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#faf6f0');
+          } else {
+            root.classList.remove('light');
+            root.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- OpenGraph -->
     <meta property="og:title" content="Parthib Biswas — Innovator, Robotics &amp; Portfolio" />
