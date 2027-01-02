@@ -1,13 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Award, FileCheck2, MapPin } from 'lucide-react';
-import {
-  ASSETS,
-  CERTIFICATES,
-  HIGHLIGHTS,
-  MARQUEE_ITEMS,
-  ROLES,
-  WRG_CERTIFICATES,
-} from '../data/portfolioData';
+import { ArrowDownRight, ArrowUpRight, Award, MapPin } from 'lucide-react';
+import { ASSETS, HIGHLIGHTS, MARQUEE_ITEMS, ROLES } from '../data/portfolioData';
 
 export const Hero: React.FC = () => {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -225,23 +218,45 @@ export const Hero: React.FC = () => {
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
-
-            <a
-              href="#certificates"
-              className="group mt-4 inline-flex items-center gap-2 text-xs font-medium text-[#b8becb] transition-colors duration-150 hover:text-[#fb923c]"
-            >
-              <FileCheck2 className="h-3.5 w-3.5 text-[#fb923c]" />
-              <span className="tabular-nums font-semibold text-[#f4f1ec] transition-colors group-hover:text-[#fb923c]">
-                {CERTIFICATES.length + WRG_CERTIFICATES.length} Verified Certificates
-              </span>
-              <span className="text-[#4a5064]">·</span>
-              <span className="text-[#9ca2b2]">View vault</span>
-            </a>
           </div>
         </div>
 
+        {/* Achievement tally box right above the Bronze highlights strip */}
+        <div className="animate-fade-up relative mt-12 overflow-hidden rounded-2xl border border-[#32261d] bg-gradient-to-r from-[#17120e]/95 via-[#101218]/95 to-[#15110e]/95 px-5 pt-5 pb-3.5 shadow-[0_14px_34px_-22px_rgba(249,115,22,0.28)] [animation-delay:190ms] sm:px-7 sm:pt-5 sm:pb-4 lg:mt-14">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#f97316]/70 to-transparent"
+          />
+
+          <div className="grid grid-cols-2 gap-x-6 gap-y-3.5 sm:grid-cols-4 sm:gap-y-0">
+            {[
+              { value: '55', label: 'Certificates', href: '#certificates' },
+              { value: '32', label: 'Medals', href: '#medals' },
+              { value: '35', label: 'Crests', href: '#crests' },
+              { value: '8', label: 'Trophies', href: '#crests' },
+            ].map((stat) => (
+              <a
+                key={stat.label}
+                href={stat.href}
+                className="group flex items-baseline gap-2 transition-colors duration-150 sm:gap-2.5"
+              >
+                <span className="font-display tabular-nums text-2xl font-extrabold text-[#fb923c] transition-colors group-hover:text-[#fdba74] lg:text-3xl">
+                  {stat.value}
+                </span>
+                <span className="text-xs font-semibold tracking-wide text-[#d4d8e3] transition-colors group-hover:text-[#f4f1ec] lg:text-sm">
+                  {stat.label}
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <p className="mt-2.5 text-right text-[11px] font-medium italic text-[#d9a87e]/85 sm:mt-2 sm:text-xs">
+            Still counting...
+          </p>
+        </div>
+
         {/* Full-width highlights strip below the split */}
-        <div className="animate-fade-up mt-14 grid grid-cols-1 gap-3 [animation-delay:220ms] sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        <div className="animate-fade-up mt-3.5 grid grid-cols-1 gap-3 [animation-delay:220ms] sm:grid-cols-2 lg:mt-4 lg:grid-cols-4">
           {HIGHLIGHTS.map((item, idx) => (
             <div
               key={item.label}

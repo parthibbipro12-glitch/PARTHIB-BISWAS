@@ -1164,14 +1164,14 @@ export const TRAVEL_STORIES: TravelStory[] = [
   {
     id: 'story-japan-2026',
     country: 'Japan',
-    city: 'Chiba · Tokyo · Tokyo Disneyland · Mount Fuji',
+    city: 'Chiba · Tokyo · Tokyo Disneyland · Tokyo DisneySea · Mount Fuji',
     year: '2026',
     role: 'International Competitor · Team CARE',
     summary:
-      'Represented Bangladesh and Notre Dame College at the World Robot Games Japan 2026 (16–19 November 2026) at Chibagin Arena, Chiba — earning the Bronze Medal (Second Runner-Up) in Innovation Senior — while exploring Tokyo, Tokyo Disneyland, and Mount Fuji.',
+      'Represented Bangladesh and Notre Dame College at the World Robot Games Japan 2026 (16–19 November 2026) at Chibagin Arena, Chiba — earning the Bronze Medal (Second Runner-Up) in Innovation Senior — while exploring Tokyo, Tokyo Disneyland, Tokyo DisneySea, and Mount Fuji.',
     highlights: [
       'Competed against international robotics teams inside Chibagin Arena, Chiba and earned the Bronze Medal.',
-      'Explored Tokyo, Tokyo Disneyland, and the iconic views of Mount Fuji across Japan.',
+      'Explored Tokyo, Tokyo Disneyland, Tokyo DisneySea, and the iconic views of Mount Fuji across Japan.',
       'Awarded official WRG 2026 Certificate of Achievement & Participation.',
     ],
   },
@@ -2368,12 +2368,12 @@ export const TRAVEL_STOPS: TravelStop[] = [
   {
     id: 'japan-2026',
     country: 'Japan',
-    city: 'Chiba, Tokyo, Tokyo Disneyland & Mount Fuji',
+    city: 'Chiba, Tokyo, Tokyo Disneyland, Tokyo DisneySea & Mount Fuji',
     yearLabel: '2026',
     role: 'visited',
     coordinates: [140.12, 35.6],
     summary:
-      'Won the Bronze Medal in Innovation Senior at World Robot Games Japan 2026 in Chiba, and explored Tokyo, Tokyo Disneyland, and Mount Fuji.',
+      'Won the Bronze Medal in Innovation Senior at World Robot Games Japan 2026 in Chiba, and explored Tokyo, Tokyo Disneyland, Tokyo DisneySea, and Mount Fuji.',
   },
 ];
 
